@@ -22,10 +22,14 @@ services:
         value: https://manabihub.thanhmdx12.workers.dev
       - key: VNPAY_RETURN_URL
         value: https://manabihub.thanhmdx12.workers.dev/checkout/return
-      - key: DATABASE_URL
+      - key: RDS_HOSTNAME
         fromDatabase:
           name: manabihub-db
-          property: connectionString
+          property: host
+      - key: RDS_PORT
+        fromDatabase:
+          name: manabihub-db
+          property: port
       - key: RDS_USERNAME
         fromDatabase:
           name: manabihub-db
