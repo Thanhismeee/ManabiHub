@@ -1,0 +1,45 @@
+# Render Blueprint for the Spring Boot API only.
+# The React/Vite frontend is deployed separately to Cloudflare Pages.
+services:
+  - type: web
+    name: manabihub-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_MAX_POOL_SIZE
+        value: "3"
+      - key: DB_MIN_IDLE
+        value: "0"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_BASE_URL
+        sync: false
+      - key: VNPAY_RETURN_URL
+        sync: false
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: RDS_USERNAME
+        sync: false
+      - key: RDS_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: VNPAY_TMN_CODE
+        sync: false
+      - key: VNPAY_HASH_SECRET
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: KYC_IDENTITY_SECRET
+        generateValue: true
+      - key: PAYOUT_SECURITY_SECRET
+        generateValue: true
